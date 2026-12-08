@@ -69,7 +69,39 @@ $$
 
 * **KKT Conditions:** Explain the relationship between the Lagrange multipliers ($\alpha_i$) and the data points (support vectors vs. non-support vectors).
 
+---
+## 5. **K-Mean :**    
+- An unsupervised machine learning algorithm   
+- Used to partition an unlabeled dataset in to **K** distinct clusters   
+- Objective : Minimize the **Within-Cluster Sum of Squares (WCSS)**  
+&emsp;&emsp;&emsp;→ indicates tighter, more compact clusters
 
+$$
+\text{WCSS} = \sum_{j=1}^{K} \sum_{x_p \in C_j} \|x_p - c_j\|^2
+$$  
+
+* Method:
+1. **Initialization :** Choose the number of clusters $K$ and randomly select $K$ initial centroids from the dataset.  
+2. **Assignment:** Calculate the **Euclidean distance** from each data point to all centroids, assigning each point to its nearest cluster.
+3. **Update:** Recalculate each centroid's position by taking the **mean** of all data points assigned to that cluster.
+4. **Iteration:** Repeat the **Assignment** and **Update** steps until convergence:
+   * Centroids stabilize (no significant movement).
+   * Cluster assignments stop changing.
+   * Maximum number of iterations is reached.
+
+* Choosing Optimal $K$ :
+  * **Elbow Method:** Plot **WCSS (Inertia)** across a range of $K$ values and identify the "elbow point" where the rate of decrease sharply slows down.
+  * **Silhouette Score:** Measures both cluster cohesion and separation, ranging from **-1 to +1**:
+    * **Close to `+1`:** Well-clustered and clearly separated from neighboring clusters.
+    * **Close to `0`:** On or near the decision boundary between clusters.
+    * **Close to `-1`:** Likely assigned to the wrong cluster.
+
+
+* **Hyperparameter $K$:** Must be manually specified (`n_clusters` in `scikit-learn`).
+* **Feature Scaling:** Always standardize features (e.g., `StandardScaler`) prior to training, as Euclidean distance is sensitive to feature magnitudes.
+
+  
+  
 ---
 *To Be continued......*
 
