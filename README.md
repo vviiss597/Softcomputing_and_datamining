@@ -1,9 +1,23 @@
 ﻿# Softcomputing_a_datamining-2026
 
-## 1. **Python Plotting**
-
+## **Python Plotting**
+- Using basic python, matplotlib, numpy to fetch data and plot out 2D and 3D graph  
 ---
-## 2. **KNN ( K-Nearest Neighbors ) :**
+# Supervised Learning  
+to train unknown data with **labeled data**
+  
+## 1. **KNN ( K-Nearest Neighbors ) :**
+classify by finding nearest neighbors  
+ &emsp;&emsp;**- pros:**   
+ &emsp;&emsp;&emsp;simple for implementation  
+ &emsp;&emsp;&emsp;no need training time  
+ &emsp;&emsp;&emsp;Suitable for irregular decision boundaries    
+ &emsp;&emsp;**- cons:**  
+ &emsp;&emsp;&emsp;slow prediction *(each prediction need to recalculate the distance)*  
+ &emsp;&emsp;&emsp;sensitive to noise *(need standard scaler)*  
+ &emsp;&emsp;&emsp;susceptible to the curse of dimensionality  
+ &emsp;&emsp;&emsp;*(distance metrics become distorted in high-dimensional spaces)*  
+ 
 - Standard Scaler  → to ensure all features stand the same weight   
  &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;→ calculate "Euclidean Distance"  
   &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;→ find the closest **K** data  
@@ -13,9 +27,16 @@
   * If K is too large --> boundary is too blurry **(underfitting)**
   * K usually choose **odd numbers** to avoid even
 
----
-## 3. **NB ( Naive Bayes ) :**
-- Assume : data are independent to each other
+
+## 2. **NB ( Naive Bayes ) :**
+classify by calculating the possibility(條件機率)  
+&emsp;&emsp;**-pros:**    
+&emsp;&emsp;&emsp;fast in training and prediction   
+&emsp;&emsp;&emsp;perform well in high-dimensional data  
+&emsp;&emsp;&emsp;perform well even in small training sets  
+&emsp;&emsp;**-cons:**  
+&emsp;&emsp;&emsp;rely on assumption (rarely achieve in reality)  
+- **Assume : data are independent to each other**
 - Bayes’ theorem :
 
 $$
@@ -42,9 +63,17 @@ $$
 &emsp;&emsp;&emsp; the more data closer to mean → likelihood get higher
   * Variance (σ²): the dispersion of dataset (變異數 → 離散程度)
 
----
-## 4. **SVM ( Support Vector Machine ) :**  
-- **Goal :** to find the **maximum Margin**  
+
+## 3. **SVM ( Support Vector Machine ) :**  
+classify by finding the **maximum Margin**  
+&emsp;&emsp;- pros:  
+&emsp;&emsp;&emsp;Effective in high-dimensional spaces  
+&emsp;&emsp;&emsp;less prone to overfitting
+&emsp;&emsp;&emsp;Can use on non-linear boundaries using Kernel Trick
+&emsp;&emsp;- cons:
+&emsp;&emsp;&emsp;slow to train on very large datasets
+&emsp;&emsp;&emsp;"black-box" model: hard to explain why classify like that
+&emsp;&emsp;&emsp;Sensitive to hyperparameter (C, Kernel) and requires scaling
 - Hyperplane : a plane best separates classes  
 - Margin : the distance between Hyperplane and data points closest to the hyperplane from each class (Support Vectors)  
 &emsp;&emsp;&emsp;&emsp; use **Soft Margin** → to avoid influence from noise
@@ -70,7 +99,10 @@ $$
 * **KKT Conditions:** Explain the relationship between the Lagrange multipliers ($\alpha_i$) and the data points (support vectors vs. non-support vectors).
 
 ---
-## 5. **K-Mean :**    
+# Unsupervised Learning :  
+
+## 1. **K-Mean :**    
+- **(Distance-based) --> faster but get higher error rate**
 - An unsupervised machine learning algorithm   
 - Used to partition an unlabeled dataset in to **K** distinct clusters   
 - Objective : Minimize the **Within-Cluster Sum of Squares (WCSS)**  
@@ -100,6 +132,10 @@ $$
 * **Hyperparameter $K$:** Must be manually specified (`n_clusters` in `scikit-learn`).
 * **Feature Scaling:** Always standardize features (e.g., `StandardScaler`) prior to training, as Euclidean distance is sensitive to feature magnitudes.
 
+
+
+## 2. **DBSCAN (Density-Based Spatial Clustering of Application with noise) :**  
+- **(Density-based) --> slower but with higher accuracy**
   
   
 ---
