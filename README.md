@@ -30,14 +30,14 @@ classify by finding nearest neighbors
 
 ## 2. **NB ( Naive Bayes ) :**
 classify by calculating the possibility(條件機率)  
-&emsp;&emsp;**-pros:**    
+&emsp;&emsp;**- pros:**    
 &emsp;&emsp;&emsp;fast in training and prediction   
 &emsp;&emsp;&emsp;perform well in high-dimensional data  
 &emsp;&emsp;&emsp;perform well even in small training sets  
-&emsp;&emsp;**-cons:**  
+&emsp;&emsp;**- cons:**  
 &emsp;&emsp;&emsp;rely on assumption (rarely achieve in reality)  
-- **Assume : data are independent to each other**
-- Bayes’ theorem :
+- **Assume : data are independent to each other**  
+- Bayes’ theorem :  
 
 $$
 \text{Posterior} = \frac{\text{Likelihood} \times \text{Prior}}{\text{Evidence}}
@@ -65,15 +65,15 @@ $$
 
 
 ## 3. **SVM ( Support Vector Machine ) :**  
-classify by finding the **maximum Margin**  
-&emsp;&emsp;- pros:  
-&emsp;&emsp;&emsp;Effective in high-dimensional spaces  
-&emsp;&emsp;&emsp;less prone to overfitting
-&emsp;&emsp;&emsp;Can use on non-linear boundaries using Kernel Trick
-&emsp;&emsp;- cons:
-&emsp;&emsp;&emsp;slow to train on very large datasets
-&emsp;&emsp;&emsp;"black-box" model: hard to explain why classify like that
-&emsp;&emsp;&emsp;Sensitive to hyperparameter (C, Kernel) and requires scaling
+classify by finding the **maximum Margin**   
+&emsp;&emsp;**- pros:**   
+&emsp;&emsp;&emsp;Effective in high-dimensional spaces    
+&emsp;&emsp;&emsp;less prone to overfitting  
+&emsp;&emsp;&emsp;Can use on non-linear boundaries using Kernel Trick  
+&emsp;&emsp;**- cons:**  
+&emsp;&emsp;&emsp;slow to train on very large datasets  
+&emsp;&emsp;&emsp;"black-box" model: hard to explain why classify like that  
+&emsp;&emsp;&emsp;Sensitive to hyperparameter (C, Kernel) and requires scaling  
 - Hyperplane : a plane best separates classes  
 - Margin : the distance between Hyperplane and data points closest to the hyperplane from each class (Support Vectors)  
 &emsp;&emsp;&emsp;&emsp; use **Soft Margin** → to avoid influence from noise
